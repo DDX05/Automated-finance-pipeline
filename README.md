@@ -160,12 +160,12 @@ All three formats generated in under 5 seconds for `2024-12`:
 
 ## Roadmap
 
-- [x] **Phase 1** — Scaffold + simulated ERP/GL/bank data
-- [x] **Phase 2** — ETL pipeline + SQLite loader + data quality checks
-- [x] **Phase 3** — Automated bank reconciliation (fuzzy matching)
-- [x] **Phase 4** — Income Statement, Balance Sheet, Cash Flow generation + ratios
-- [x] **Phase 5** — Multi-format export (Excel, HTML dashboard, PDF)
-- [x] **Phase 6** — Architecture diagram, data dictionary, SOP, pitch deck
+**Phase 1** — Scaffold + simulated ERP/GL/bank data
+**Phase 2** — ETL pipeline + SQLite loader + data quality checks
+**Phase 3** — Automated bank reconciliation (fuzzy matching)
+**Phase 4** — Income Statement, Balance Sheet, Cash Flow generation + ratios
+**Phase 5** — Multi-format export (Excel, HTML dashboard, PDF)
+**Phase 6** — Architecture diagram, data dictionary, SOP, pitch deck
 
 ---
 
