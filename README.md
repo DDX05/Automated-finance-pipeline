@@ -1,10 +1,10 @@
-# 📊 Finance Automation Pipeline
+# Finance Automation Pipeline
 
 > End-to-end Python pipeline for automated financial reporting, bank reconciliation, and GAAP-compliant statement generation.
 
 ---
 
-## 🗂️ Repository Structure
+## Repository Structure
 
 ```
 finance-pipeline/
@@ -61,7 +61,7 @@ finance-pipeline/
 
 ---
 
-## ⚡ Quick Start
+## Quick Start
 
 ```bash
 # 1. Clone and set up environment
@@ -88,7 +88,7 @@ python src/export/run_exports.py
 
 ---
 
-## 📁 Data Files Generated (Phase 1)
+## Data Files Generated (Phase 1)
 
 | File | Rows | Description |
 |------|------|-------------|
@@ -99,7 +99,7 @@ python src/export/run_exports.py
 
 ---
 
-## 🔬 Anomalies Injected (for reconciliation testing)
+## Anomalies Injected (for reconciliation testing)
 
 | Type | Count | Purpose |
 |------|-------|---------|
@@ -111,7 +111,7 @@ python src/export/run_exports.py
 
 ---
 
-## 🏦 Bank Reconciliation Results (Phase 3)
+## Bank Reconciliation Results (Phase 3)
 
 Layered matching strategy (EXACT → STRONG → AMOUNT tiers) on date + amount + fuzzy description, run independently per period:
 
@@ -129,7 +129,7 @@ Layered matching strategy (EXACT → STRONG → AMOUNT tiers) on date + amount +
 
 ---
 
-## 📑 Financial Statement Results (Phase 4)
+## Financial Statement Results (Phase 4)
 
 Three core GAAP statements + a board-ready ratio package, generated for every period and cross-validated before any report is written:
 
@@ -146,7 +146,7 @@ A meaningful share of Phase 4's effort went into *fixing Phase 1's simulated led
 
 ---
 
-## 📤 Export Outputs (Phase 5)
+## Export Outputs (Phase 5)
 
 All three formats generated in under 5 seconds for `2024-12`:
 
@@ -158,7 +158,7 @@ All three formats generated in under 5 seconds for `2024-12`:
 
 ---
 
-## 🔮 Roadmap
+## Roadmap
 
 - [x] **Phase 1** — Scaffold + simulated ERP/GL/bank data
 - [x] **Phase 2** — ETL pipeline + SQLite loader + data quality checks
@@ -169,7 +169,7 @@ All three formats generated in under 5 seconds for `2024-12`:
 
 ---
 
-## 🏢 Simulated Company
+## Simulated Company
 
 **Acme Corp Ltd** (ACME) | Reporting Standard: GAAP | Currency: USD  
 Fiscal Year End: December | Auditor: PricewaterhouseCoopers LLP
