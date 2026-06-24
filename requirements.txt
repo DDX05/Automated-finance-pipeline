@@ -1,0 +1,36 @@
+# ── Core data processing ──────────────────────────────────────────────
+pandas>=2.2.0
+numpy>=1.26.0
+faker>=24.0.0
+
+# ── Database ──────────────────────────────────────────────────────────
+sqlalchemy>=2.0.0
+
+# ── Reconciliation (fuzzy matching) ───────────────────────────────────
+rapidfuzz>=3.6.0
+
+# ── Financial statement formatting ───────────────────────────────────
+great_tables>=0.5.0      # programmatic table styling
+openpyxl>=3.1.0          # Excel export
+xlsxwriter>=3.1.9        # Excel with advanced formatting
+
+# ── HTML / PDF export ─────────────────────────────────────────────────
+jinja2>=3.1.0
+pdfkit>=1.0.0            # requires wkhtmltopdf system binary
+weasyprint>=61.0         # alternative PDF backend (pure Python)
+
+# ── Scheduling ────────────────────────────────────────────────────────
+prefect>=2.16.0          # optional — for pipeline orchestration
+
+# ── Visualisation (dashboards) ───────────────────────────────────────
+plotly>=5.19.0
+kaleido>=0.2.1           # plotly static image export
+
+# ── Testing ───────────────────────────────────────────────────────────
+pytest>=8.0.0
+pytest-cov>=5.0.0
+
+# ── Utilities ─────────────────────────────────────────────────────────
+python-dotenv>=1.0.0
+loguru>=0.7.2
+tqdm>=4.66.0

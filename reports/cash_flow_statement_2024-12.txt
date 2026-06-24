@@ -1,0 +1,38 @@
+Acme Corp Ltd
+STATEMENT OF CASH FLOWS — 2024-12
+============================================================
+
+CASH FLOW FROM OPERATING ACTIVITIES
+  Net Income                            (15,262)
+  Depreciation & Amortisation            222,178
+  Changes in Working Capital
+    Accounts Receivable                  (537,729)
+    Inventory                             (19,900)
+    Prepaid Expenses                      (58,031)
+    Accounts Payable                       250,295
+----------------------------------------
+Net Cash from Operating Activities     (158,450)
+CASH FLOW FROM INVESTING ACTIVITIES
+  Purchases of Property, Plant & Equipment     (202,156)
+  Purchases of Intangible Assets        (76,766)
+  Purchases of Long-Term Investments      (23,509)
+  Purchases of Short-Term Investments      (33,866)
+----------------------------------------
+Net Cash from Investing Activities     (336,297)
+CASH FLOW FROM FINANCING ACTIVITIES
+----------------------------------------
+Net Cash from Financing Activities             0
+----------------------------------------
+Net Increase (Decrease) in Cash      (494,747)
+Cash, Beginning of Period          (3,265,834)
+----------------------------------------
+Cash, End of Period                (3,760,581)
+
+============================================================
+Ties to Balance Sheet: ✓ YES
+
+YEAR-OVER-YEAR vs 2023-12
+------------------------------------------------------------
+Cash from Operations           179,443   (+53.1%)
+Cash from Investing            (5,523)   (-1.7%)
+Cash from Financing                  0   (n/a)

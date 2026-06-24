@@ -1,0 +1,29 @@
+Acme Corp Ltd
+FINANCIAL RATIOS — 2024-12
+========================================================
+
+LIQUIDITY
+  Current Ratio:        1.3309
+  Quick Ratio:          0.4753
+  Working Capital:      $939,430.97
+
+LEVERAGE
+  Debt-to-Equity:       0.9242
+  Debt-to-Assets:       0.4803
+
+PROFITABILITY
+  Gross Margin:         59.42%
+  Operating Margin:     13.96%
+  Net Margin:           -0.4%
+  Return on Assets:     -0.17%
+  Return on Equity:     -0.32%
+
+EFFICIENCY
+  Days Sales Outstanding:    31.2 days
+  Days Payable Outstanding:  43.6 days
+
+YEAR-OVER-YEAR vs 2023-12
+--------------------------------------------------------
+  Debt-to-Equity         0.9242 (prior: 0.9646, Δ -0.0404, -4.2%)
+  Current Ratio          1.3309 (prior: 1.4638, Δ -0.1329, -9.1%)
+  Operating Margin %     13.96 (prior: 11.73, Δ +2.2300, +19.0%)

@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Acme Corp Ltd | Financial Dashboard — 2024-12</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  :root {
+    --navy:  #1B3A6B;
+    --teal:  #0E7C7B;
+    --light: #EAF2FF;
+    --mid:   #D0E4FF;
+    --white: #FFFFFF;
+    --grey:  #F5F5F5;
+    --dark:  #222222;
+    --red:   #C0392B;
+    --green: #1A6B3A;
+    --amber: #B7600A;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 13px;
+         background: #F0F4F8; color: var(--dark); }
+
+  /* ── Header ── */
+  .page-header { background: var(--navy); color: white; padding: 24px 36px; }
+  .page-header h1 { font-size: 22px; font-weight: 700; letter-spacing: .5px; }
+  .page-header .meta { font-size: 11px; opacity: .75; margin-top: 4px; }
+
+  /* ── Layout ── */
+  .container { max-width: 1280px; margin: 0 auto; padding: 24px; }
+  .section-title { font-size: 14px; font-weight: 700; color: var(--navy);
+                    border-bottom: 2px solid var(--teal); padding-bottom: 6px;
+                    margin: 28px 0 14px; text-transform: uppercase; letter-spacing: .5px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+
+  /* ── KPI Cards ── */
+  .kpi-row { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 4px; }
+  .kpi-card { background: white; border-radius: 8px; padding: 16px 22px;
+               box-shadow: 0 1px 4px rgba(0,0,0,.10); min-width: 160px; flex: 1; }
+  .kpi-label { font-size: 11px; color: #777; text-transform: uppercase;
+                letter-spacing: .5px; margin-bottom: 6px; }
+  .kpi-value { font-size: 22px; font-weight: 700; color: var(--navy); }
+  .kpi-value.pos { color: var(--green); }
+  .kpi-value.neg { color: var(--red); }
+
+  /* ── Charts ── */
+  .chart-card { background: white; border-radius: 8px; padding: 20px;
+                 box-shadow: 0 1px 4px rgba(0,0,0,.10); }
+  .chart-card h3 { font-size: 12px; color: var(--navy); font-weight: 700;
+                    margin-bottom: 14px; text-transform: uppercase; }
+  .chart-card canvas { max-height: 240px; }
+
+  /* ── Tables ── */
+  .card { background: white; border-radius: 8px; padding: 20px;
+           box-shadow: 0 1px 4px rgba(0,0,0,.10); overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  thead tr { background: var(--navy); color: white; }
+  thead th { padding: 8px 12px; text-align: left; font-weight: 600;
+              font-size: 11px; letter-spacing: .3px; }
+  thead th.num { text-align: right; }
+  tbody tr:nth-child(even) { background: var(--grey); }
+  tbody tr:hover { background: var(--light); }
+  tbody td { padding: 6px 12px; border-bottom: 1px solid #E8EEF4; }
+  tbody td.num { text-align: right; font-variant-numeric: tabular-nums;
+                  font-family: "Courier New", monospace; }
+  tbody td.label { color: var(--dark); }
+  tbody td.pos { color: var(--green); font-weight: 600; }
+  tbody td.neg { color: var(--red); font-weight: 600; }
+  tbody td.warn { color: var(--amber); font-weight: 600; }
+
+  tr.section-hdr td { background: var(--teal); color: white;
+                        font-weight: 700; padding: 7px 12px;
+                        font-size: 11px; letter-spacing: .4px;
+                        text-transform: uppercase; }
+  tr.subtotal td { font-weight: 700; border-top: 2px solid var(--navy);
+                    background: var(--light); }
+
+  /* ── Footer ── */
+  .footer { text-align: center; font-size: 11px; color: #999;
+             padding: 24px; margin-top: 12px; }
+  code { background: #EEE; padding: 2px 5px; border-radius: 3px;
+          font-size: 11px; font-family: monospace; }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <h1>📊 Acme Corp Ltd — Financial Dashboard</h1>
+  <div class="meta">Period: 2024-12 &nbsp;|&nbsp;
+       Standard: GAAP &nbsp;|&nbsp;
+       Currency: USD (000s) &nbsp;|&nbsp;
+       Generated: 2026-06-20 16:53</div>
+</div>
+
+<div class="container">
+
+  <!-- KPI Cards -->
+  <div class="section-title">Key Performance Indicators</div>
+  <div class="kpi-row">
+        <div class="kpi-card">
+          <div class="kpi-label">Net Income</div>
+          <div class="kpi-value neg">(15,262)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Total Assets</div>
+          <div class="kpi-value ">9,200,849</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Current Ratio</div>
+          <div class="kpi-value pos">1.33x</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Operating Margin</div>
+          <div class="kpi-value pos">14.0%</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Debt / Equity</div>
+          <div class="kpi-value ">0.92x</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">DSO</div>
+          <div class="kpi-value ">31.2d</div>
+        </div></div>
+
+  <!-- Charts -->
+  <div class="section-title">24-Month Trends</div>
+  <div class="grid-2">
+    <div class="chart-card">
+      <h3>Monthly Net Income</h3>
+      <canvas id="niChart"></canvas>
+    </div>
+    <div class="chart-card">
+      <h3>Margin Trends (%)</h3>
+      <canvas id="marginChart"></canvas>
+    </div>
+  </div>
+  <div class="grid-2" style="margin-top:20px">
+    <div class="chart-card">
+      <h3>Current Ratio</h3>
+      <canvas id="crChart"></canvas>
+    </div>
+    <div class="chart-card" style="display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px">
+      <div style="text-align:center">
+        <div style="font-size:11px;color:#777;text-transform:uppercase;letter-spacing:.5px">Reporting Period</div>
+        <div style="font-size:36px;font-weight:700;color:var(--navy)">2024-12</div>
+        <div style="font-size:12px;color:#999;margin-top:8px">GAAP &nbsp;·&nbsp; USD</div>
+        <div style="font-size:12px;color:#999">Auditor: PricewaterhouseCoopers LLP</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Income Statement -->
+  <div class="section-title">Income Statement — 2024-12
+    vs 2023-12</div>
+  <div class="card">
+    <table>
+      <thead><tr>
+        <th>Line Item</th>
+        <th class="num">2024-12</th>
+        <th class="num">2023-12</th>
+        <th class="num">YoY Δ%</th>
+      </tr></thead>
+      <tbody><tr class="section-hdr"><td colspan="4">Revenue</td></tr>
+<tr class=""><td class="label">  Product Revenue</td><td class="num pos">1,045,106</td><td class="num">903,510</td><td class="num pos">+15.7%</td></tr>
+<tr class=""><td class="label">  Service Revenue</td><td class="num pos">2,586,283</td><td class="num">2,292,927</td><td class="num pos">+12.8%</td></tr>
+<tr class=""><td class="label">  Subscription Revenue</td><td class="num ">0</td><td class="num">0</td><td class="num ">—</td></tr>
+<tr class="subtotal"><td class="label">  Net Revenue</td><td class="num pos">3,631,389</td><td class="num">3,196,437</td><td class="num pos">+13.6%</td></tr>
+<tr class=""><td class="label">  Other Income</td><td class="num pos">179,053</td><td class="num">167,125</td><td class="num pos">+7.1%</td></tr>
+<tr class="subtotal"><td class="label">Total Revenue</td><td class="num pos">3,810,442</td><td class="num">3,363,562</td><td class="num pos">+13.3%</td></tr>
+<tr class=""><td class="label">Cost of Goods Sold</td><td class="num neg">(1,546,313)</td><td class="num">(1,434,642)</td><td class="num neg">-7.8%</td></tr>
+<tr class="subtotal"><td class="label">Gross Profit</td><td class="num pos">2,264,129</td><td class="num">1,928,920</td><td class="num pos">+17.4%</td></tr>
+<tr class="section-hdr"><td colspan="4">Operating Expenses</td></tr>
+<tr class=""><td class="label">  Personnel</td><td class="num pos">752,783</td><td class="num">722,797</td><td class="num pos">+4.1%</td></tr>
+<tr class=""><td class="label">  Facilities</td><td class="num pos">56,963</td><td class="num">239,184</td><td class="num neg">-76.2%</td></tr>
+<tr class=""><td class="label">  Sales & Marketing</td><td class="num pos">236,850</td><td class="num">19,648</td><td class="num pos">+1105.5%</td></tr>
+<tr class=""><td class="label">  Non-Cash Charges</td><td class="num pos">222,178</td><td class="num">177,856</td><td class="num pos">+24.9%</td></tr>
+<tr class=""><td class="label">  General & Admin</td><td class="num pos">463,287</td><td class="num">374,950</td><td class="num pos">+23.6%</td></tr>
+<tr class="subtotal"><td class="label">  Total Operating Expenses</td><td class="num pos">1,732,062</td><td class="num">1,534,434</td><td class="num pos">+12.9%</td></tr>
+<tr class="subtotal"><td class="label">Operating Income (EBIT)</td><td class="num pos">532,067</td><td class="num">394,486</td><td class="num pos">+34.9%</td></tr>
+<tr class="section-hdr"><td colspan="4">Non-Operating Items</td></tr>
+<tr class=""><td class="label">  Interest Income</td><td class="num pos">1,637</td><td class="num">2,719</td><td class="num neg">-39.8%</td></tr>
+<tr class=""><td class="label">  Interest Expense</td><td class="num neg">(14,878)</td><td class="num">(9,487)</td><td class="num neg">-56.8%</td></tr>
+<tr class="subtotal"><td class="label">Pretax Income (EBT)</td><td class="num pos">518,827</td><td class="num">387,718</td><td class="num pos">+33.8%</td></tr>
+<tr class=""><td class="label">Income Tax Expense</td><td class="num neg">(534,089)</td><td class="num">(462,175)</td><td class="num neg">-15.6%</td></tr>
+<tr class="subtotal"><td class="label">Net Income</td><td class="num neg">(15,262)</td><td class="num">(74,457)</td><td class="num pos">+79.5%</td></tr></tbody>
+    </table>
+  </div>
+
+  <!-- Balance Sheet -->
+  <div class="section-title">Balance Sheet — As of 2024-12</div>
+  <div class="card">
+    <table>
+      <thead><tr>
+        <th>Line Item</th>
+        <th class="num">2024-12</th>
+        <th class="num">2023-12</th>
+        <th class="num">YoY Δ%</th>
+      </tr></thead>
+      <tbody><tr class="section-hdr"><td colspan="4">ASSETS</td></tr>
+<tr class="section-hdr"><td colspan="4">Current Assets</td></tr>
+<tr class=""><td class="label">  Cash & Cash Equivalents</td><td class="num neg">(3,760,581)</td><td class="num">(1,902,938)</td><td class="num neg">-97.6%</td></tr>
+<tr class=""><td class="label">  Accounts Receivable, net</td><td class="num pos">3,957,690</td><td class="num">3,478,712</td><td class="num pos">+13.8%</td></tr>
+<tr class=""><td class="label">  Inventory</td><td class="num pos">1,367,571</td><td class="num">888,651</td><td class="num pos">+53.9%</td></tr>
+<tr class=""><td class="label">  Prepaid Expenses</td><td class="num pos">1,061,446</td><td class="num">537,314</td><td class="num pos">+97.5%</td></tr>
+<tr class=""><td class="label">  Short-Term Investments</td><td class="num pos">1,152,384</td><td class="num">700,666</td><td class="num pos">+64.5%</td></tr>
+<tr class="subtotal"><td class="label">  Total Current Assets</td><td class="num pos">3,778,510</td><td class="num">3,702,405</td><td class="num pos">+2.1%</td></tr>
+<tr class="section-hdr"><td colspan="4">Non-Current Assets</td></tr>
+<tr class=""><td class="label">  Property, Plant & Equipment, net</td><td class="num pos">2,683,091</td><td class="num">2,786,212</td><td class="num neg">-3.7%</td></tr>
+<tr class=""><td class="label">  Intangible Assets, net</td><td class="num pos">1,409,413</td><td class="num">959,980</td><td class="num pos">+46.8%</td></tr>
+<tr class=""><td class="label">  Long-Term Investments</td><td class="num pos">1,329,835</td><td class="num">920,987</td><td class="num pos">+44.4%</td></tr>
+<tr class="subtotal"><td class="label">  Total Non-Current Assets</td><td class="num pos">5,422,339</td><td class="num">4,667,179</td><td class="num pos">+16.2%</td></tr>
+<tr class="subtotal"><td class="label">TOTAL ASSETS</td><td class="num pos">9,200,849</td><td class="num">8,369,584</td><td class="num pos">+9.9%</td></tr>
+<tr class="section-hdr"><td colspan="4">LIABILITIES</td></tr>
+<tr class="section-hdr"><td colspan="4">Current Liabilities</td></tr>
+<tr class=""><td class="label">  Accounts Payable</td><td class="num pos">2,249,079</td><td class="num">1,939,367</td><td class="num pos">+16.0%</td></tr>
+<tr class=""><td class="label">  Accrued Liabilities</td><td class="num pos">145,000</td><td class="num">145,000</td><td class="num ">+0.0%</td></tr>
+<tr class=""><td class="label">  Deferred Revenue</td><td class="num pos">90,000</td><td class="num">90,000</td><td class="num ">+0.0%</td></tr>
+<tr class=""><td class="label">  Short-Term Debt</td><td class="num pos">200,000</td><td class="num">200,000</td><td class="num ">+0.0%</td></tr>
+<tr class=""><td class="label">  Current Portion of LT Debt</td><td class="num pos">100,000</td><td class="num">100,000</td><td class="num ">+0.0%</td></tr>
+<tr class=""><td class="label">  Income Taxes Payable</td><td class="num pos">55,000</td><td class="num">55,000</td><td class="num ">+0.0%</td></tr>
+<tr class="subtotal"><td class="label">  Total Current Liabilities</td><td class="num pos">2,839,079</td><td class="num">2,529,367</td><td class="num pos">+12.2%</td></tr>
+<tr class="section-hdr"><td colspan="4">Non-Current Liabilities</td></tr>
+<tr class=""><td class="label">  Long-Term Debt</td><td class="num pos">1,500,000</td><td class="num">1,500,000</td><td class="num ">+0.0%</td></tr>
+<tr class=""><td class="label">  Deferred Tax Liability</td><td class="num pos">80,000</td><td class="num">80,000</td><td class="num ">+0.0%</td></tr>
+<tr class="subtotal"><td class="label">  Total Non-Current Liabilities</td><td class="num pos">1,580,000</td><td class="num">1,580,000</td><td class="num ">+0.0%</td></tr>
+<tr class="subtotal"><td class="label">TOTAL LIABILITIES</td><td class="num pos">4,419,079</td><td class="num">4,109,367</td><td class="num pos">+7.5%</td></tr>
+<tr class="section-hdr"><td colspan="4">EQUITY</td></tr>
+<tr class=""><td class="label">  Common Stock</td><td class="num pos">500,000</td><td class="num">500,000</td><td class="num ">+0.0%</td></tr>
+<tr class=""><td class="label">  Additional Paid-In Capital</td><td class="num pos">1,200,000</td><td class="num">1,200,000</td><td class="num ">+0.0%</td></tr>
+<tr class=""><td class="label">  Retained Earnings</td><td class="num pos">3,181,770</td><td class="num">2,660,217</td><td class="num pos">+19.6%</td></tr>
+<tr class=""><td class="label">  Less: Treasury Stock</td><td class="num neg">(100,000)</td><td class="num">(100,000)</td><td class="num ">+0.0%</td></tr>
+<tr class="subtotal"><td class="label">TOTAL EQUITY</td><td class="num pos">4,781,770</td><td class="num">4,260,217</td><td class="num pos">+12.2%</td></tr>
+<tr class="subtotal"><td class="label">TOTAL LIABILITIES + EQUITY</td><td class="num pos">9,200,849</td><td class="num">8,369,584</td><td class="num pos">+9.9%</td></tr></tbody>
+    </table>
+  </div>
+
+  <!-- Ratios -->
+  <div class="section-title">Financial Ratios</div>
+  <div class="card">
+    <table>
+      <thead><tr><th>Ratio</th><th class="num">2024-12</th>
+                 <th class="num">2023-12</th>
+                 <th class="num">Δ</th></tr></thead>
+      <tbody>
+        <tr class="section-hdr"><td colspan="4">Liquidity</td></tr>
+        <tr><td class="label">Current Ratio</td>
+            <td class="num">1.33x</td>
+            <td class="num">1.46x</td>
+            <td class="num neg">(0.13)</td></tr>
+        <tr><td class="label">Quick Ratio</td>
+            <td class="num">0.48x</td>
+            <td class="num">—</td><td class="num">—</td></tr>
+        <tr><td class="label">Working Capital</td>
+            <td class="num">939,431</td>
+            <td class="num">—</td><td class="num">—</td></tr>
+        <tr class="section-hdr"><td colspan="4">Profitability</td></tr>
+        <tr><td class="label">Gross Margin</td>
+            <td class="num">59.4%</td>
+            <td class="num">—</td><td class="num">—</td></tr>
+        <tr><td class="label">Operating Margin</td>
+            <td class="num">14.0%</td>
+            <td class="num">—</td><td class="num">—</td></tr>
+        <tr><td class="label">Net Margin</td>
+            <td class="num">-0.4%</td>
+            <td class="num">—</td><td class="num">—</td></tr>
+        <tr><td class="label">Return on Equity</td>
+            <td class="num">-0.3%</td>
+            <td class="num">—</td><td class="num">—</td></tr>
+        <tr class="section-hdr"><td colspan="4">Efficiency</td></tr>
+        <tr><td class="label">Days Sales Outstanding</td>
+            <td class="num">31.2 days</td>
+            <td class="num">—</td><td class="num">—</td></tr>
+        <tr><td class="label">Days Payable Outstanding</td>
+            <td class="num">43.6 days</td>
+            <td class="num">—</td><td class="num">—</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Recon Summary -->
+  <div class="section-title">Bank Reconciliation — 24-Month Summary</div>
+  <div class="card">
+    <table>
+      <thead><tr>
+        <th>Period</th><th class="num">Matched</th>
+        <th class="num">Unmatched GL</th><th class="num">Unmatched Bank</th>
+        <th class="num">GL Match %</th><th class="num">Unmatched GL $</th>
+      </tr></thead>
+      <tbody><tr><td>2023-01</td><td>98</td><td>0</td><td>1</td><td class="pos">100.0%</td><td>0</td></tr><tr><td>2023-02</td><td>96</td><td>1</td><td>1</td><td class="pos">99.0%</td><td>(9,744)</td></tr><tr><td>2023-03</td><td>98</td><td>0</td><td>3</td><td class="pos">100.0%</td><td>0</td></tr><tr><td>2023-04</td><td>98</td><td>0</td><td>1</td><td class="pos">100.0%</td><td>0</td></tr><tr><td>2023-05</td><td>96</td><td>1</td><td>1</td><td class="pos">99.0%</td><td>(1,389,678)</td></tr><tr><td>2023-06</td><td>98</td><td>0</td><td>2</td><td class="pos">100.0%</td><td>0</td></tr><tr><td>2023-07</td><td>97</td><td>1</td><td>1</td><td class="pos">99.0%</td><td>(5,599)</td></tr><tr><td>2023-08</td><td>97</td><td>0</td><td>1</td><td class="pos">100.0%</td><td>0</td></tr><tr><td>2023-09</td><td>98</td><td>0</td><td>2</td><td class="pos">100.0%</td><td>0</td></tr><tr><td>2023-10</td><td>98</td><td>0</td><td>1</td><td class="pos">100.0%</td><td>0</td></tr><tr><td>2023-11</td><td>97</td><td>0</td><td>1</td><td class="pos">100.0%</td><td>0</td></tr><tr><td>2023-12</td><td>97</td><td>1</td><td>2</td><td class="pos">99.0%</td><td>(10,373)</td></tr><tr><td>2024-01</td><td>98</td><td>0</td><td>1</td><td class="pos">100.0%</td><td>0</td></tr><tr><td>2024-02</td><td>98</td><td>0</td><td>1</td><td class="pos">100.0%</td><td>0</td></tr><tr><td>2024-03</td><td>98</td><td>0</td><td>2</td><td class="pos">100.0%</td><td>0</td></tr><tr><td>2024-04</td><td>96</td><td>1</td><td>1</td><td class="pos">99.0%</td><td>(2,206)</td></tr><tr><td>2024-05</td><td>98</td><td>0</td><td>2</td><td class="pos">100.0%</td><td>0</td></tr><tr><td>2024-06</td><td>98</td><td>0</td><td>2</td><td class="pos">100.0%</td><td>0</td></tr><tr><td>2024-07</td><td>97</td><td>0</td><td>1</td><td class="pos">100.0%</td><td>0</td></tr><tr><td>2024-08</td><td>97</td><td>1</td><td>1</td><td class="pos">99.0%</td><td>(2,543)</td></tr><tr><td>2024-09</td><td>98</td><td>0</td><td>2</td><td class="pos">100.0%</td><td>0</td></tr><tr><td>2024-10</td><td>98</td><td>0</td><td>1</td><td class="pos">100.0%</td><td>0</td></tr><tr><td>2024-11</td><td>98</td><td>0</td><td>1</td><td class="pos">100.0%</td><td>0</td></tr><tr><td>2024-12</td><td>98</td><td>0</td><td>2</td><td class="pos">100.0%</td><td>0</td></tr></tbody>
+    </table>
+  </div>
+
+  <!-- Exception Log Summary -->
+  <div class="section-title">Exception Log Summary</div>
+  <div class="card">
+    <table>
+      <thead><tr><th>Exception Code</th><th class="num">Count</th><th>Source</th></tr></thead>
+      <tbody><tr><td><code>RECON_WEAK_MATCH</code></td><td>280</td><td>RECONCILIATION</td></tr><tr><td><code>RECON_LARGE_TRANSACTION</code></td><td>79</td><td>RECONCILIATION</td></tr><tr><td><code>RECON_UNRECORDED_FEE</code></td><td>24</td><td>RECONCILIATION</td></tr><tr><td><code>RECON_UNRECORDED_INTEREST</code></td><td>8</td><td>RECONCILIATION</td></tr><tr><td><code>LARGE_ROUND_AMOUNT</code></td><td>8</td><td>GL</td></tr><tr><td><code>DUPLICATE_TRANSACTION</code></td><td>8</td><td>GL</td></tr><tr><td><code>RECON_OUTSTANDING_CHECK</code></td><td>6</td><td>RECONCILIATION</td></tr><tr><td><code>MISSING_APPROVER</code></td><td>5</td><td>GL</td></tr><tr><td><code>INVALID_ACCOUNT_CODE</code></td><td>3</td><td>GL</td></tr><tr><td><code>RECON_NSF_ITEM</code></td><td>2</td><td>RECONCILIATION</td></tr><tr><td><code>UNBALANCED_JOURNAL</code></td><td>1</td><td>GL</td></tr></tbody>
+    </table>
+  </div>
+
+</div><!-- /container -->
+
+<div class="footer">
+  Acme Corp Ltd &nbsp;·&nbsp; GAAP &nbsp;·&nbsp; Confidential &nbsp;·&nbsp;
+  Generated 2026-06-20 16:53 by Finance Automation Pipeline v1.0
+</div>
+
+<script>
+const PERIODS = ["2023-01", "2023-02", "2023-03", "2023-04", "2023-05", "2023-06", "2023-07", "2023-08", "2023-09", "2023-10", "2023-11", "2023-12", "2024-01", "2024-02", "2024-03", "2024-04", "2024-05", "2024-06", "2024-07", "2024-08", "2024-09", "2024-10", "2024-11", "2024-12"];
+const NI      = [65038.0, 85163.0, -354826.0, 40398.0, 100775.0, -204234.0, 188343.0, 97903.0, -158919.0, 197776.0, 212258.0, -74457.0, -23925.0, -49920.0, -223814.0, 218239.0, 169529.0, -218612.0, 131842.0, 92039.0, -175977.0, 238133.0, 379281.0, -15262.0];
+const GROSS   = [52.2, 53.7, 49.8, 52.1, 54.0, 58.4, 55.3, 56.4, 55.6, 56.8, 56.7, 57.4, 54.7, 53.1, 55.1, 53.1, 53.1, 56.9, 51.8, 53.0, 55.5, 55.5, 59.1, 59.4];
+const OP      = [3.6, 4.3, -1.2, 2.0, 4.3, 6.4, 8.0, 4.3, 8.4, 7.8, 8.3, 11.7, -0.5, -1.6, 2.9, 7.8, 5.9, 7.4, 4.9, 3.6, 7.2, 7.5, 12.0, 14.0];
+const NET     = [3.1, 4.0, -15.8, 1.7, 4.0, -7.6, 7.6, 3.8, -6.0, 7.5, 8.0, -2.2, -1.0, -2.0, -8.1, 7.6, 5.7, -7.0, 4.5, 3.2, -5.4, 7.2, 11.6, -0.4];
+const CR      = [2.02, 1.98, 1.66, 1.62, 1.63, 1.48, 1.58, 1.55, 1.45, 1.52, 1.59, 1.46, 1.49, 1.44, 1.29, 1.36, 1.4, 1.28, 1.34, 1.34, 1.22, 1.27, 1.4, 1.33];
+
+const NAVY  = "#1B3A6B";
+const TEAL  = "#0E7C7B";
+const RED   = "#C0392B";
+const AMBER = "#E67E22";
+
+function makeChart(id, type, labels, datasets, yLabel="") {
+  const ctx = document.getElementById(id).getContext("2d");
+  return new Chart(ctx, {
+    type,
+    data: { labels, datasets },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { position: "top", labels: { font: { size: 11 }, boxWidth: 12 } },
+        tooltip: { mode: "index", intersect: false }
+      },
+      scales: {
+        x: { ticks: { font: { size: 9 }, maxRotation: 45 } },
+        y: { ticks: { font: { size: 10 } },
+              title: { display: !!yLabel, text: yLabel, font: { size: 10 } } }
+      }
+    }
+  });
+}
+
+// Net Income bar chart
+makeChart("niChart", "bar", PERIODS, [{
+  label: "Net Income",
+  data: NI,
+  backgroundColor: NI.map(v => v >= 0 ? "rgba(14,124,123,.75)" : "rgba(192,57,43,.75)"),
+  borderColor:     NI.map(v => v >= 0 ? TEAL : RED),
+  borderWidth: 1
+}], "USD");
+
+// Margin lines
+makeChart("marginChart", "line", PERIODS, [
+  { label: "Gross Margin %",     data: GROSS, borderColor: NAVY,  backgroundColor: "transparent", tension: 0.3, pointRadius: 2 },
+  { label: "Operating Margin %", data: OP,    borderColor: TEAL,  backgroundColor: "transparent", tension: 0.3, pointRadius: 2 },
+  { label: "Net Margin %",       data: NET,   borderColor: AMBER, backgroundColor: "transparent", tension: 0.3, pointRadius: 2 }
+], "%");
+
+// Current ratio line
+makeChart("crChart", "line", PERIODS, [
+  { label: "Current Ratio", data: CR, borderColor: NAVY, backgroundColor: "rgba(27,58,107,.08)", fill: true, tension: 0.3, pointRadius: 2 }
+]);
+</script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+20:41:07  INFO     ==========================================================
+20:41:07  INFO       FINANCE PIPELINE — STATEMENT GENERATION  (Phase 4)
+20:41:07  INFO       Run date: 2026-06-17 20:41:07
+20:41:07  INFO     ==========================================================
+20:41:07  INFO     ── LOAD ─────────────────────────────────────────────
+20:41:07  INFO       trial_balance:     738 rows
+20:41:07  INFO       opening_balances:  23 rows
+20:41:07  INFO       Current period:    2024-12
+20:41:07  INFO     ── PRE-FLIGHT VALIDATION (all 24 periods) ───────────
+20:41:08  INFO       ✓ All 24 periods balance — proceeding
+20:41:08  INFO     ── GENERATE: CURRENT PERIOD STATEMENTS ───────────────
+20:41:08  INFO       Income Statement:  Net Income = $-15,262.46  (Net Margin -0.4%)
+20:41:09  INFO       Balance Sheet:     Total Assets = $9,200,849.38  (Balanced: True)
+20:41:09  INFO       Cash Flow:         Net Change = $-494,746.94  (Ties to BS: True)
+20:41:09  INFO       Ratios:            Current Ratio=1.3309  D/E=0.9242  Op.Margin=13.96%
+20:41:09  INFO     ── WRITE TEXT REPORTS ────────────────────────────────
+20:41:09  INFO       ✓ income_statement_2024-12.txt
+20:41:09  INFO       ✓ balance_sheet_2024-12.txt
+20:41:09  INFO       ✓ cash_flow_statement_2024-12.txt
+20:41:09  INFO       ✓ ratios_2024-12.txt
+20:41:09  INFO     ── LOAD TO DB (current period detail) ────────────────
+20:41:09  INFO       ✓ statements_income            23 rows
+20:41:09  INFO       ✓ statements_balance_sheet     35 rows
+20:41:09  INFO       ✓ statements_cash_flow         20 rows
+20:41:09  INFO       ✓ statements_ratios            13 rows
+20:41:09  INFO     ── BUILD 24-MONTH RATIO TREND ────────────────────────
+20:41:11  INFO       ✓ ratio_trend.csv  (24 periods)
+20:41:11  INFO     ── BUILD HEADLINE SUMMARY (all periods) ──────────────
+20:41:17  INFO       ✓ statements_summary.json
+20:41:17  INFO     ==========================================================
+20:41:17  INFO       STATEMENT GENERATION COMPLETE  (9.41s)
+20:41:17  INFO       Current period:    2024-12
+20:41:17  INFO       Net Income:        $-15,262.46
+20:41:17  INFO       Total Assets:      $9,200,849.38
+20:41:17  INFO       Balance Sheet:     ✓ BALANCED
+20:41:17  INFO       Cash Flow:         ✓ TIES OUT
+20:41:17  INFO       Reports written:   4 text files → reports/
+20:41:17  INFO     ==========================================================

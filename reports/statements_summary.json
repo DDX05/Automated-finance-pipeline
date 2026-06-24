@@ -1,0 +1,254 @@
+{
+  "generated_at": "2026-06-17T20:41:07.598019",
+  "current_period": "2024-12",
+  "company": {
+    "name": "Acme Corp Ltd",
+    "ticker": "ACME",
+    "currency": "USD",
+    "fiscal_year_end": "December",
+    "reporting_standard": "GAAP",
+    "auditor": "PricewaterhouseCoopers LLP"
+  },
+  "periods": [
+    {
+      "period": "2023-01",
+      "net_income": 65037.97,
+      "total_assets": 7435767.92,
+      "total_liabilities": 3305729.95,
+      "total_equity": 4130037.97,
+      "current_ratio": 2.0173,
+      "debt_to_equity": 0.8004,
+      "operating_margin_pct": 3.62
+    },
+    {
+      "period": "2023-02",
+      "net_income": 85162.78,
+      "total_assets": 7604485.96,
+      "total_liabilities": 3389285.21,
+      "total_equity": 4215200.75,
+      "current_ratio": 1.9763,
+      "debt_to_equity": 0.8041,
+      "operating_margin_pct": 4.34
+    },
+    {
+      "period": "2023-03",
+      "net_income": -354826.21,
+      "total_assets": 7434109.4,
+      "total_liabilities": 3573734.86,
+      "total_equity": 3860374.54,
+      "current_ratio": 1.665,
+      "debt_to_equity": 0.9257,
+      "operating_margin_pct": -1.23
+    },
+    {
+      "period": "2023-04",
+      "net_income": 40397.93,
+      "total_assets": 7581291.7,
+      "total_liabilities": 3680519.23,
+      "total_equity": 3900772.47,
+      "current_ratio": 1.6208,
+      "debt_to_equity": 0.9435,
+      "operating_margin_pct": 1.96
+    },
+    {
+      "period": "2023-05",
+      "net_income": 100774.6,
+      "total_assets": 7763285.48,
+      "total_liabilities": 3761738.41,
+      "total_equity": 4001547.07,
+      "current_ratio": 1.6255,
+      "debt_to_equity": 0.9401,
+      "operating_margin_pct": 4.34
+    },
+    {
+      "period": "2023-06",
+      "net_income": -204234.37,
+      "total_assets": 7638481.65,
+      "total_liabilities": 3841168.95,
+      "total_equity": 3797312.7,
+      "current_ratio": 1.4803,
+      "debt_to_equity": 1.0115,
+      "operating_margin_pct": 6.37
+    },
+    {
+      "period": "2023-07",
+      "net_income": 188343.02,
+      "total_assets": 7656614.36,
+      "total_liabilities": 3670958.64,
+      "total_equity": 3985655.72,
+      "current_ratio": 1.5846,
+      "debt_to_equity": 0.921,
+      "operating_margin_pct": 7.99
+    },
+    {
+      "period": "2023-08",
+      "net_income": 97902.77,
+      "total_assets": 7900734.49,
+      "total_liabilities": 3817176.0,
+      "total_equity": 4083558.49,
+      "current_ratio": 1.5458,
+      "debt_to_equity": 0.9348,
+      "operating_margin_pct": 4.3
+    },
+    {
+      "period": "2023-09",
+      "net_income": -158919.47,
+      "total_assets": 7693552.73,
+      "total_liabilities": 3768913.71,
+      "total_equity": 3924639.02,
+      "current_ratio": 1.4526,
+      "debt_to_equity": 0.9603,
+      "operating_margin_pct": 8.36
+    },
+    {
+      "period": "2023-10",
+      "net_income": 197775.92,
+      "total_assets": 7859786.25,
+      "total_liabilities": 3737371.31,
+      "total_equity": 4122414.94,
+      "current_ratio": 1.518,
+      "debt_to_equity": 0.9066,
+      "operating_margin_pct": 7.77
+    },
+    {
+      "period": "2023-11",
+      "net_income": 212258.17,
+      "total_assets": 8123971.09,
+      "total_liabilities": 3789297.98,
+      "total_equity": 4334673.11,
+      "current_ratio": 1.5897,
+      "debt_to_equity": 0.8742,
+      "operating_margin_pct": 8.3
+    },
+    {
+      "period": "2023-12",
+      "net_income": -74456.59,
+      "total_assets": 8369584.0,
+      "total_liabilities": 4109367.48,
+      "total_equity": 4260216.52,
+      "current_ratio": 1.4638,
+      "debt_to_equity": 0.9646,
+      "operating_margin_pct": 11.73
+    },
+    {
+      "period": "2024-01",
+      "net_income": -23925.29,
+      "total_assets": 8017570.36,
+      "total_liabilities": 3781279.13,
+      "total_equity": 4236291.23,
+      "current_ratio": 1.4918,
+      "debt_to_equity": 0.8926,
+      "operating_margin_pct": -0.54
+    },
+    {
+      "period": "2024-02",
+      "net_income": -49920.36,
+      "total_assets": 8014017.31,
+      "total_liabilities": 3827646.44,
+      "total_equity": 4186370.87,
+      "current_ratio": 1.4351,
+      "debt_to_equity": 0.9143,
+      "operating_margin_pct": -1.63
+    },
+    {
+      "period": "2024-03",
+      "net_income": -223813.76,
+      "total_assets": 7928284.21,
+      "total_liabilities": 3965727.1,
+      "total_equity": 3962557.11,
+      "current_ratio": 1.2943,
+      "debt_to_equity": 1.0008,
+      "operating_margin_pct": 2.9
+    },
+    {
+      "period": "2024-04",
+      "net_income": 218239.36,
+      "total_assets": 8162084.07,
+      "total_liabilities": 3981287.6,
+      "total_equity": 4180796.47,
+      "current_ratio": 1.3646,
+      "debt_to_equity": 0.9523,
+      "operating_margin_pct": 7.85
+    },
+    {
+      "period": "2024-05",
+      "net_income": 169529.39,
+      "total_assets": 8358889.4,
+      "total_liabilities": 4008563.54,
+      "total_equity": 4350325.86,
+      "current_ratio": 1.4026,
+      "debt_to_equity": 0.9214,
+      "operating_margin_pct": 5.94
+    },
+    {
+      "period": "2024-06",
+      "net_income": -218611.73,
+      "total_assets": 8220854.47,
+      "total_liabilities": 4089140.34,
+      "total_equity": 4131714.13,
+      "current_ratio": 1.2833,
+      "debt_to_equity": 0.9897,
+      "operating_margin_pct": 7.36
+    },
+    {
+      "period": "2024-07",
+      "net_income": 131842.2,
+      "total_assets": 8230350.29,
+      "total_liabilities": 3966793.96,
+      "total_equity": 4263556.33,
+      "current_ratio": 1.3402,
+      "debt_to_equity": 0.9304,
+      "operating_margin_pct": 4.89
+    },
+    {
+      "period": "2024-08",
+      "net_income": 92039.38,
+      "total_assets": 8439573.27,
+      "total_liabilities": 4083977.56,
+      "total_equity": 4355595.71,
+      "current_ratio": 1.3362,
+      "debt_to_equity": 0.9376,
+      "operating_margin_pct": 3.61
+    },
+    {
+      "period": "2024-09",
+      "net_income": -175976.97,
+      "total_assets": 8448302.9,
+      "total_liabilities": 4268684.16,
+      "total_equity": 4179618.74,
+      "current_ratio": 1.2178,
+      "debt_to_equity": 1.0213,
+      "operating_margin_pct": 7.22
+    },
+    {
+      "period": "2024-10",
+      "net_income": 238133.11,
+      "total_assets": 8744268.39,
+      "total_liabilities": 4326516.54,
+      "total_equity": 4417751.85,
+      "current_ratio": 1.2682,
+      "debt_to_equity": 0.9793,
+      "operating_margin_pct": 7.46
+    },
+    {
+      "period": "2024-11",
+      "net_income": 379280.99,
+      "total_assets": 8965817.02,
+      "total_liabilities": 4168784.18,
+      "total_equity": 4797032.84,
+      "current_ratio": 1.3998,
+      "debt_to_equity": 0.869,
+      "operating_margin_pct": 11.96
+    },
+    {
+      "period": "2024-12",
+      "net_income": -15262.46,
+      "total_assets": 9200849.38,
+      "total_liabilities": 4419079.0,
+      "total_equity": 4781770.38,
+      "current_ratio": 1.3309,
+      "debt_to_equity": 0.9242,
+      "operating_margin_pct": 13.96
+    }
+  ]
+}

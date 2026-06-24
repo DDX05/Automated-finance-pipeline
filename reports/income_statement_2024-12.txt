@@ -1,0 +1,47 @@
+Acme Corp Ltd
+INCOME STATEMENT — 2024-12
+============================================================
+
+Revenue
+  Product Revenue                      1,045,106
+  Service Revenue                      2,586,283
+  Subscription Revenue                         0
+  --------------------------------------
+  Net Revenue                          3,631,389
+  Other Income                           179,053
+----------------------------------------
+Total Revenue                        3,810,442
+Cost of Goods Sold                 (1,546,313)
+----------------------------------------
+Gross Profit                         2,264,129
+Operating Expenses
+  Personnel                              752,783
+  Facilities                              56,963
+  Sales & Marketing                      236,850
+  Non-Cash Charges                       222,178
+  General & Admin                        463,287
+  --------------------------------------
+  Total Operating Expenses             1,732,062
+----------------------------------------
+Operating Income (EBIT)                532,067
+Non-Operating Items
+  Interest Income                          1,637
+  Interest Expense                      (14,878)
+----------------------------------------
+Pretax Income (EBT)                    518,827
+Income Tax Expense                   (534,089)
+----------------------------------------
+Net Income                            (15,262)
+
+============================================================
+Gross Margin:        59.4%
+Operating Margin:    14.0%
+Net Margin:          -0.4%
+
+YEAR-OVER-YEAR vs 2023-12
+------------------------------------------------------------
+Total Revenue                446,880   (+13.3%)
+Gross Profit                 335,209   (+17.4%)
+Operating Income             137,581   (+34.9%)
+Pretax Income                131,109   (+33.8%)
+Net Income                    59,194   (+79.5%)

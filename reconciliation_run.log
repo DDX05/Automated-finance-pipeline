@@ -1,0 +1,65 @@
+20:41:04  INFO     ==========================================================
+20:41:04  INFO       FINANCE PIPELINE — BANK RECONCILIATION  (Phase 3)
+20:41:04  INFO       Run date: 2026-06-17 20:41:04
+20:41:04  INFO     ==========================================================
+20:41:04  INFO     ── LOAD ─────────────────────────────────────────────
+20:41:04  INFO       GL cash rows (acct 1001, clean): 2,346
+20:41:04  INFO       Bank rows total:                 2,374
+20:41:04  INFO     ── MATCH (per period) ───────────────────────────────
+20:41:04  INFO       2023-01:  matched= 98  unmatched_gl= 0  unmatched_bank= 1
+20:41:04  INFO       2023-02:  matched= 96  unmatched_gl= 1  unmatched_bank= 1
+20:41:04  INFO       2023-03:  matched= 98  unmatched_gl= 0  unmatched_bank= 3
+20:41:04  INFO       2023-04:  matched= 98  unmatched_gl= 0  unmatched_bank= 1
+20:41:04  INFO       2023-05:  matched= 96  unmatched_gl= 1  unmatched_bank= 1
+20:41:05  INFO       2023-06:  matched= 98  unmatched_gl= 0  unmatched_bank= 2
+20:41:05  INFO       2023-07:  matched= 97  unmatched_gl= 1  unmatched_bank= 1
+20:41:05  INFO       2023-08:  matched= 97  unmatched_gl= 0  unmatched_bank= 1
+20:41:05  INFO       2023-09:  matched= 98  unmatched_gl= 0  unmatched_bank= 2
+20:41:05  INFO       2023-10:  matched= 98  unmatched_gl= 0  unmatched_bank= 1
+20:41:05  INFO       2023-11:  matched= 97  unmatched_gl= 0  unmatched_bank= 1
+20:41:05  INFO       2023-12:  matched= 97  unmatched_gl= 1  unmatched_bank= 2
+20:41:05  INFO       2024-01:  matched= 98  unmatched_gl= 0  unmatched_bank= 1
+20:41:05  INFO       2024-02:  matched= 98  unmatched_gl= 0  unmatched_bank= 1
+20:41:05  INFO       2024-03:  matched= 98  unmatched_gl= 0  unmatched_bank= 2
+20:41:05  INFO       2024-04:  matched= 96  unmatched_gl= 1  unmatched_bank= 1
+20:41:05  INFO       2024-05:  matched= 98  unmatched_gl= 0  unmatched_bank= 2
+20:41:05  INFO       2024-06:  matched= 98  unmatched_gl= 0  unmatched_bank= 2
+20:41:05  INFO       2024-07:  matched= 97  unmatched_gl= 0  unmatched_bank= 1
+20:41:06  INFO       2024-08:  matched= 97  unmatched_gl= 1  unmatched_bank= 1
+20:41:06  INFO       2024-09:  matched= 98  unmatched_gl= 0  unmatched_bank= 2
+20:41:06  INFO       2024-10:  matched= 98  unmatched_gl= 0  unmatched_bank= 1
+20:41:06  INFO       2024-11:  matched= 98  unmatched_gl= 0  unmatched_bank= 1
+20:41:06  INFO       2024-12:  matched= 98  unmatched_gl= 0  unmatched_bank= 2
+20:41:06  INFO     ── VALIDATION (hidden ground truth) ─────────────────
+20:41:06  INFO       Matcher accuracy: 100.0% (2340/2340 correct)
+20:41:06  INFO     ── REPORTING ─────────────────────────────────────────
+20:41:06  INFO       Period summary built: 24 periods
+20:41:06  INFO       Reconciliation exceptions: 399
+20:41:06  INFO         RECON_WEAK_MATCH             280
+20:41:06  INFO         RECON_LARGE_TRANSACTION      79
+20:41:06  INFO         RECON_UNRECORDED_FEE         24
+20:41:06  INFO         RECON_UNRECORDED_INTEREST    8
+20:41:06  INFO         RECON_OUTSTANDING_CHECK      6
+20:41:06  INFO         RECON_NSF_ITEM               2
+20:41:06  INFO       Opening cash balance (2022-12): $1,250,000.00
+20:41:06  INFO       Cash position statements: 24 periods, 24 fully reconciled to $0.00
+20:41:06  INFO     ── LOAD TO DB ────────────────────────────────────────
+20:41:06  INFO       ✓ recon_matches             2,340 rows
+20:41:06  INFO       ✓ recon_unmatched_gl            6 rows
+20:41:06  INFO       ✓ recon_unmatched_bank         34 rows
+20:41:06  INFO       ✓ recon_period_summary         24 rows
+20:41:06  INFO       ✓ recon_cash_position          24 rows
+20:41:06  INFO     ── EXCEPTION LOG MERGE ───────────────────────────────
+20:41:06  INFO       ✓ exception_log: 424 total rows (25 prior + 399 new RECON_*)
+20:41:06  INFO       ✓ CSVs written to /home/claude/finance-pipeline/data/reconciliation/
+20:41:06  INFO       ✓ Cash position statements → cash_position_statements.txt
+20:41:06  INFO     ==========================================================
+20:41:06  INFO       RECONCILIATION COMPLETE  (2.47s)
+20:41:06  INFO       GL cash entries:    2,346  → matched 2,340 (99.74%)
+20:41:06  INFO       Bank entries:       2,374  → matched 2,340 (98.57%)
+20:41:06  INFO       Unmatched GL:       6  (deposits in transit / outstanding checks)
+20:41:06  INFO       Unmatched Bank:     34  (fees / interest / NSF / unrecorded items)
+20:41:06  INFO       Match-tier breakdown: {'STRONG': 1551, 'EXACT': 509, 'AMOUNT': 280}
+20:41:06  INFO       Matcher validation accuracy: 100.0%
+20:41:06  INFO       Periods fully reconciled to $0.00: 24/24
+20:41:06  INFO     ==========================================================

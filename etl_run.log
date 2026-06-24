@@ -1,0 +1,38 @@
+20:41:02  INFO     ==========================================================
+20:41:02  INFO       FINANCE PIPELINE — ETL  (Phase 2)
+20:41:02  INFO       Run date: 2026-06-17 20:41:02
+20:41:02  INFO     ==========================================================
+20:41:02  INFO     ── EXTRACT ──────────────────────────────────────────
+20:41:03  INFO       Loaded general_ledger.csv              7,419 rows
+20:41:03  INFO       Loaded bank_statement.csv              2,374 rows
+20:41:03  INFO       Loaded trial_balance.csv                 738 rows
+20:41:03  INFO       Loaded opening_balances.csv               23 rows
+20:41:03  INFO     ── VALIDATE ─────────────────────────────────────────
+20:41:03  ERROR    GL quality gate = FAIL. Load aborted. Fix data issues and re-run.
+20:41:03  WARNING    (Continuing in demo mode despite FAIL gate)
+20:41:03  INFO     ── TRANSFORM ────────────────────────────────────────
+20:41:03  INFO       Transforming GL...
+20:41:03  INFO         → 7,419 rows | 7,392 clean | 27 anomalies
+20:41:03  INFO       Transforming bank statement...
+20:41:03  INFO         → 2,374 rows | credits: 56 | debits: 2318
+20:41:03  INFO       Transforming trial balance...
+20:41:03  INFO         → 738 rows across 24 periods
+20:41:03  INFO       Transforming opening balances...
+20:41:03  INFO         → 23 accounts
+20:41:03  INFO       ✓ Processed CSVs saved to data/processed/
+20:41:03  INFO     ── LOAD ─────────────────────────────────────────────
+20:41:03  INFO       ✓ Loaded gl_entries                 7,419 rows
+20:41:03  INFO       ✓ Loaded bank_transactions          2,374 rows
+20:41:03  INFO       ✓ Loaded trial_balance                738 rows
+20:41:03  INFO       ✓ Loaded opening_balances              23 rows
+20:41:03  INFO       ✓ Exception log: 25 exceptions → DB + exception_log.csv
+20:41:03  INFO     ── INDEXES & VIEWS ──────────────────────────────────
+20:41:03  INFO       ✓ Indexes and views created
+20:41:03  INFO       ✓ ETL manifest → /home/claude/finance-pipeline/data/processed/etl_manifest.json
+20:41:03  INFO     ==========================================================
+20:41:03  INFO       ETL COMPLETE  (0.8s)
+20:41:03  INFO       DB → /home/claude/finance-pipeline/db/finance.db
+20:41:03  INFO       GL gate:   FAIL
+20:41:03  INFO       Bank gate: PASS
+20:41:03  INFO       Exceptions logged: 25
+20:41:03  INFO     ==========================================================

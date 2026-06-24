@@ -1,0 +1,114 @@
+<svg width="100%" viewBox="0 0 680 740" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Finance Automation Pipeline — Architecture and Data Flow</title>
+<desc>Structural diagram showing data flowing from raw ERP sources through ETL, reconciliation, statement generation and multi-format export, with SQLite at the centre.</desc>
+<style>
+  .t  { font: 400 14px Arial, sans-serif; fill: #1B3A6B; }
+  .th { font: 700 14px Arial, sans-serif; fill: #1B3A6B; }
+  .ts { font: 400 12px Arial, sans-serif; fill: #444; }
+  .arr { stroke: #888; stroke-width: 1.5; fill: none; }
+  .src-box  { fill: #EAF2FF; stroke: #1B3A6B; stroke-width: 0.5; }
+  .etl-box  { fill: #E1F5EE; stroke: #0E7C7B; stroke-width: 0.5; }
+  .db-box   { fill: #EEEDFE; stroke: #534AB7; stroke-width: 0.5; }
+  .rec-box  { fill: #FAEEDA; stroke: #BA7517; stroke-width: 0.5; }
+  .stm-box  { fill: #FAECE7; stroke: #993C1D; stroke-width: 0.5; }
+  .exc-box  { fill: #FCEBEB; stroke: #A32D2D; stroke-width: 0.5; }
+  .exp-box  { fill: #EAF3DE; stroke: #3B6D11; stroke-width: 0.5; }
+  .zone-src { fill: #EAF2FF; stroke: #B5D4F4; stroke-width: 0.5; }
+  .zone-etl { fill: #E1F5EE; stroke: #9FE1CB; stroke-width: 0.5; }
+  .zone-rec { fill: #FAEEDA; stroke: #FAC775; stroke-width: 0.5; }
+  .zone-stm { fill: #FAECE7; stroke: #F5C4B3; stroke-width: 0.5; }
+  .zone-exp { fill: #EAF3DE; stroke: #C0DD97; stroke-width: 0.5; }
+  .zone-lbl { font: 400 11px Arial; fill: #666; }
+</style>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M2 1L8 5L2 9" fill="none" stroke="#888" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+</defs>
+
+<!-- Zone: Sources -->
+<rect class="zone-src" x="40" y="28" width="600" height="88" rx="10"/>
+<text class="zone-lbl" x="56" y="46">Phase 1 — Simulated ERP sources</text>
+<rect class="src-box" x="60" y="54" width="150" height="44" rx="6"/>
+<text class="th" x="135" y="73" text-anchor="middle">General Ledger</text>
+<text class="ts" x="135" y="88" text-anchor="middle">7,298 rows · 24 months</text>
+<rect class="src-box" x="265" y="54" width="150" height="44" rx="6"/>
+<text class="th" x="340" y="73" text-anchor="middle">Bank Statement</text>
+<text class="ts" x="340" y="88" text-anchor="middle">1,448 rows · bank feed</text>
+<rect class="src-box" x="470" y="54" width="150" height="44" rx="6"/>
+<text class="th" x="545" y="73" text-anchor="middle">Trial Balance</text>
+<text class="ts" x="545" y="88" text-anchor="middle">669 rows · 35 accounts</text>
+
+<line x1="135" y1="116" x2="135" y2="152" class="arr" marker-end="url(#arrow)"/>
+<line x1="340" y1="116" x2="340" y2="152" class="arr" marker-end="url(#arrow)"/>
+<line x1="545" y1="116" x2="545" y2="152" class="arr" marker-end="url(#arrow)"/>
+
+<!-- Zone: ETL -->
+<rect class="zone-etl" x="40" y="152" width="600" height="96" rx="10"/>
+<text class="zone-lbl" x="56" y="170">Phase 2 — ETL pipeline</text>
+<rect class="etl-box" x="60" y="178" width="176" height="52" rx="6"/>
+<text class="th" x="148" y="200" text-anchor="middle">Data quality checks</text>
+<text class="ts" x="148" y="216" text-anchor="middle">8 rules · anomaly flags</text>
+<rect class="etl-box" x="252" y="178" width="176" height="52" rx="6"/>
+<text class="th" x="340" y="200" text-anchor="middle">Transform &amp; enrich</text>
+<text class="ts" x="340" y="216" text-anchor="middle">CoA join · types · flags</text>
+<rect class="etl-box" x="444" y="178" width="176" height="52" rx="6"/>
+<text class="th" x="532" y="200" text-anchor="middle">Load to SQLite</text>
+<text class="ts" x="532" y="216" text-anchor="middle">5 tables · 3 SQL views</text>
+<line x1="236" y1="204" x2="252" y2="204" class="arr" marker-end="url(#arrow)"/>
+<line x1="428" y1="204" x2="444" y2="204" class="arr" marker-end="url(#arrow)"/>
+<line x1="340" y1="248" x2="340" y2="284" class="arr" marker-end="url(#arrow)"/>
+
+<!-- Database -->
+<rect class="db-box" x="200" y="284" width="280" height="52" rx="10"/>
+<text class="th" x="340" y="306" text-anchor="middle">finance.db  (SQLite)</text>
+<text class="ts" x="340" y="322" text-anchor="middle">10 tables · 4 views · ~2.7 MB</text>
+<line x1="250" y1="336" x2="200" y2="372" class="arr" marker-end="url(#arrow)"/>
+<line x1="340" y1="336" x2="340" y2="372" class="arr" marker-end="url(#arrow)"/>
+<line x1="430" y1="336" x2="490" y2="372" class="arr" marker-end="url(#arrow)"/>
+
+<!-- Zone: Recon -->
+<rect class="zone-rec" x="40" y="372" width="260" height="100" rx="10"/>
+<text class="zone-lbl" x="56" y="390">Phase 3 — Reconciliation</text>
+<rect class="rec-box" x="56" y="398" width="224" height="52" rx="6"/>
+<text class="th" x="168" y="420" text-anchor="middle">Fuzzy match engine</text>
+<text class="ts" x="168" y="436" text-anchor="middle">99.8% match · 24/24 reconciled</text>
+
+<!-- Zone: Statements -->
+<rect class="zone-stm" x="220" y="372" width="240" height="100" rx="10"/>
+<text class="zone-lbl" x="236" y="390">Phase 4 — Statement generation</text>
+<rect class="stm-box" x="236" y="398" width="208" height="52" rx="6"/>
+<text class="th" x="340" y="420" text-anchor="middle">IS · BS · CF · Ratios</text>
+<text class="ts" x="340" y="436" text-anchor="middle">GAAP · YoY · 24/24 balanced</text>
+
+<!-- Exception log -->
+<rect class="exc-box" x="476" y="398" width="164" height="52" rx="6"/>
+<text class="th" x="558" y="420" text-anchor="middle">Exception log</text>
+<text class="ts" x="558" y="436" text-anchor="middle">424 exceptions · 8 codes</text>
+<line x1="480" y1="360" x2="558" y2="398" stroke="#888" stroke-width="0.5" stroke-dasharray="4 3"/>
+
+<line x1="168" y1="472" x2="168" y2="544" class="arr" marker-end="url(#arrow)"/>
+<line x1="340" y1="472" x2="340" y2="544" class="arr" marker-end="url(#arrow)"/>
+<line x1="558" y1="450" x2="558" y2="544" class="arr" marker-end="url(#arrow)"/>
+
+<!-- Zone: Export -->
+<rect class="zone-exp" x="40" y="544" width="600" height="104" rx="10"/>
+<text class="zone-lbl" x="56" y="562">Phase 5 — Multi-format export</text>
+<rect class="exp-box" x="60" y="570" width="168" height="60" rx="6"/>
+<text class="th" x="144" y="593" text-anchor="middle">Excel workbook</text>
+<text class="ts" x="144" y="609" text-anchor="middle">6 tabs · IS BS CF Ratios</text>
+<text class="ts" x="144" y="621" text-anchor="middle">Trend · Recon</text>
+<rect class="exp-box" x="256" y="570" width="168" height="60" rx="6"/>
+<text class="th" x="340" y="593" text-anchor="middle">HTML dashboard</text>
+<text class="ts" x="340" y="609" text-anchor="middle">3 Chart.js charts · KPI cards</text>
+<text class="ts" x="340" y="621" text-anchor="middle">Self-contained · offline-ready</text>
+<rect class="exp-box" x="452" y="570" width="168" height="60" rx="6"/>
+<text class="th" x="536" y="593" text-anchor="middle">PDF report</text>
+<text class="ts" x="536" y="609" text-anchor="middle">7 pages · ReportLab</text>
+<text class="ts" x="536" y="621" text-anchor="middle">Cover · Exec Summary · Stmts</text>
+
+<!-- Footer -->
+<line x1="40" y1="666" x2="640" y2="666" stroke="#ccc" stroke-width="0.5"/>
+<text class="ts" x="340" y="684" text-anchor="middle" fill="#888">Full pipeline runs end-to-end in under 60 seconds · Python 3.12 · SQLite · pandas · rapidfuzz · ReportLab</text>
+<text class="ts" x="340" y="700" text-anchor="middle" fill="#888">Acme Corp Ltd · Finance Automation Pipeline v1.0 · GAAP Reporting</text>
+</svg>

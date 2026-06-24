@@ -1,0 +1,56 @@
+Acme Corp Ltd
+BALANCE SHEET — As of 2024-12
+============================================================
+
+ASSETS
+Current Assets
+  Cash & Cash Equivalents            (3,760,581)
+  Accounts Receivable, net             3,957,690
+  Inventory                            1,367,571
+  Prepaid Expenses                     1,061,446
+  Short-Term Investments               1,152,384
+  --------------------------------------
+  Total Current Assets                 3,778,510
+Non-Current Assets
+  Property, Plant & Equipment, net     2,683,091
+  Intangible Assets, net               1,409,413
+  Long-Term Investments                1,329,835
+  --------------------------------------
+  Total Non-Current Assets             5,422,339
+----------------------------------------
+TOTAL ASSETS                         9,200,849
+LIABILITIES
+Current Liabilities
+  Accounts Payable                     2,249,079
+  Accrued Liabilities                    145,000
+  Deferred Revenue                        90,000
+  Short-Term Debt                        200,000
+  Current Portion of LT Debt             100,000
+  Income Taxes Payable                    55,000
+  --------------------------------------
+  Total Current Liabilities            2,839,079
+Non-Current Liabilities
+  Long-Term Debt                       1,500,000
+  Deferred Tax Liability                  80,000
+  --------------------------------------
+  Total Non-Current Liabilities        1,580,000
+----------------------------------------
+TOTAL LIABILITIES                    4,419,079
+EQUITY
+  Common Stock                           500,000
+  Additional Paid-In Capital           1,200,000
+  Retained Earnings                    3,181,770
+  Less: Treasury Stock                 (100,000)
+----------------------------------------
+TOTAL EQUITY                         4,781,770
+----------------------------------------
+TOTAL LIABILITIES + EQUITY           9,200,849
+
+============================================================
+Balance check: ✓ BALANCED
+
+YEAR-OVER-YEAR vs 2023-12
+------------------------------------------------------------
+Total Assets                 831,265   (+9.9%)
+Total Liabilities            309,712   (+7.5%)
+Total Equity                 521,554   (+12.2%)
